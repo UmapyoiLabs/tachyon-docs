@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["APP","APP_FOLDER","APP_ID","BIN","CMD","COMMAND","CONFINE_CRATE","ENV","MANIFEST","PLUGINS","PROFILE","PROTOCOL_CRATE","SDK","SDK_CRATE","SDK_CRATES","TARGET"],"enum":["Origin"],"fn":["binary","binary_file","command","key_of","launcher","sdk","source"],"struct":["Entry","Manifest","Shipped","SourceOf","Written"]};

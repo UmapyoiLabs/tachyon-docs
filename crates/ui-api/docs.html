@@ -1,0 +1,483 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>UI and HTTP API - Tachyon API reference</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../reference-6e09bd01.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-79b36629.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-bf3fc441.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Tachyon API reference</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/UmapyoiLabs/tachyon-docs" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="the-ui-api-what-every-interface-of-the-harness-stands-on"><a class="header" href="#the-ui-api-what-every-interface-of-the-harness-stands-on">The UI API: what every interface of the harness stands on</a></h1>
+<p><code>harness-ui-api</code> exposes sessions, runs, questions, settings and plugins as JSON with a stream of changes. Clients use <code>api::router</code> in-process or the HTTP listener that serves the frontend's files.</p>
+<p>With <code>connect(Some(interface))</code> or <code>run_with(files, Some(interface))</code>, the plugin can answer <code>interface.describe</code> for the agent's guide if its <code>provide</code> scope allows the service. Passing <code>None</code> disables it.</p>
+<h2 id="http-api"><a class="header" href="#http-api">HTTP API</a></h2>
+<p>All <code>/api</code> endpoints require <code>Authorization: Bearer &lt;token&gt;</code> on both transports. Requests and responses use JSON unless noted.</p>
+<h3 id="state-and-event-stream"><a class="header" href="#state-and-event-stream">State and event stream</a></h3>
+<h4 id="get-"><a class="header" href="#get-"><code>GET /</code></a></h4>
+<p>The frontend and its static files (<code>/app.css</code>, <code>/boot.js</code>, <code>/app.js</code>, <code>/app_bg.wasm</code>, <code>/icon.svg</code> in the browser plugin) require no token.</p>
+<h4 id="get-apistate"><a class="header" href="#get-apistate"><code>GET /api/state</code></a></h4>
+<p>{ epoch, seq, build, node, version, manage, safe, running, asks, questions }: the node, runs in progress, questions waiting, and the number of the latest event</p>
+<h4 id="get-apieventsafternepoche"><a class="header" href="#get-apieventsafternepoche"><code>GET /api/events?after=N&amp;epoch=E</code></a></h4>
+<p>A persistent application/x-ndjson stream. Start with seq and epoch from /api/state. Each line { epoch, seq, events } delivers the next batch (up to 1000 events); seq is the last event delivered. No data is sent while idle. On disconnect, reconnect with the last fully processed seq and epoch.</p>
+<p>A line { reload: true, epoch, seq } followed by end of stream means the cursor is no longer valid (too far behind, ahead, or from a previous start). Fetch /api/state and refresh the view before opening a new stream.</p>
+<h3 id="settings-and-models"><a class="header" href="#settings-and-models">Settings and models</a></h3>
+<h4 id="get-apisettings"><a class="header" href="#get-apisettings"><code>GET /api/settings</code></a></h4>
+<p>{ revision, writable, entries, launch_fields }: metadata and active/saved profile overrides for known installed plugins. A null override inherits the entry's default; an automatic default can itself be null. Locked and owner-managed entries give a reason rather than their values. launch_fields is a separate, read-only inventory of kernel and plugin launch profile fields: it contains metadata and reasons, never values.</p>
+<h4 id="post-apisettings"><a class="header" href="#post-apisettings"><code>POST /api/settings</code></a></h4>
+<p>{ id, revision, value }: update one supported key in the selected profile; null removes the override. Returns the refreshed inventory. Requires management permission; read-only in safe mode. Conflicting edits require a refresh. Applied on next harness launch, not to running plugins.</p>
+<h4 id="get-apimodelmodelmrefreshtrue"><a class="header" href="#get-apimodelmodelmrefreshtrue"><code>GET /api/model?model=M&amp;refresh=true</code></a></h4>
+<p><code>llm.capabilities</code> for the selected model.</p>
+<h4 id="get-apimodels"><a class="header" href="#get-apimodels"><code>GET /api/models</code></a></h4>
+<p><code>llm.models</code> lists available models.</p>
+<h4 id="get--post-apimodelsroles"><a class="header" href="#get--post-apimodelsroles"><code>GET / POST /api/models/roles</code></a></h4>
+<p>models.roles / models.set_role: read role assignments or set { role, model?, effort? }</p>
+<h4 id="get-apiconnections"><a class="header" href="#get-apiconnections"><code>GET /api/connections</code></a></h4>
+<p>models.connections: the model servers and APIs the harness talks to, and the kinds there are. Never an API key</p>
+<h4 id="post-apiconnections"><a class="header" href="#post-apiconnections"><code>POST /api/connections</code></a></h4>
+<p>models.connect: make one, or with an id change one: { id?, name, kind, base_url?, api_key?, model?, options?, default? }. An api_key left out keeps the one there is, an empty one forgets it</p>
+<h4 id="post-apiconnectionsidtest"><a class="header" href="#post-apiconnectionsidtest"><code>POST /api/connections/{id}/test</code></a></h4>
+<p>models.test: ask that server for its models</p>
+<h4 id="post-apiconnectionsiddelete"><a class="header" href="#post-apiconnectionsiddelete"><code>POST /api/connections/{id}/delete</code></a></h4>
+<p>models.disconnect</p>
+<h3 id="tools-and-sessions"><a class="header" href="#tools-and-sessions">Tools and sessions</a></h3>
+<h4 id="get-apitools"><a class="header" href="#get-apitools"><code>GET /api/tools</code></a></h4>
+<p>tools.list</p>
+<h4 id="get-apisessions"><a class="header" href="#get-apisessions"><code>GET /api/sessions</code></a></h4>
+<p>session.list, each with running, its sandbox, its workspace (or chat: true for one with no folder), and parent_session for subagents</p>
+<h4 id="get-apisessionsid"><a class="header" href="#get-apisessionsid"><code>GET /api/sessions/{id}</code></a></h4>
+<p>the session's log, its run so far if one is in progress, and its queue; with ?recent=N, see below</p>
+<p>session_model: the model recorded for continuing a regular session, or null if no selection was recorded</p>
+<p>subagent_model: the model recorded for this subagent, or null if it is unknown or this is not a subagent</p>
+<h4 id="get-apisessionsidentriesfromatob"><a class="header" href="#get-apisessionsidentriesfromatob"><code>GET /api/sessions/{id}/entries?from=A&amp;to=B</code></a></h4>
+<p>{ entries }: the log's entries from seq A to seq B, whole</p>
+<h4 id="get-apisessionsiddiff"><a class="header" href="#get-apisessionsiddiff"><code>GET /api/sessions/{id}/diff</code></a></h4>
+<p>{ patch, truncated }: the tracked working tree's patch against HEAD in that session's folder, at most 192 KiB</p>
+<h4 id="get-apisessionsidcontextmodelmcontext_tokensn"><a class="header" href="#get-apisessionsidcontextmodelmcontext_tokensn"><code>GET /api/sessions/{id}/context?model=M&amp;context_tokens=N</code></a></h4>
+<p>agent.context: what the session's next request is made of, part by part, with the window and the settings in force. model is the one the page would run with, context_tokens the ceiling it would send; both may be left out</p>
+<h4 id="get-apisessionsidfilepathplinen"><a class="header" href="#get-apisessionsidfilepathplinen"><code>GET /api/sessions/{id}/file?path=P&amp;line=N</code></a></h4>
+<p>a text file of the folder the session works in, for showing the place an answer points at: { path, from, total, lines }, lines starting at line from; a long file is sent around line N. Access is confined to that folder. Harness state is excluded except for a session’s own sandbox files</p>
+<h4 id="get-apisessionsidimagepathp"><a class="header" href="#get-apisessionsidimagepathp"><code>GET /api/sessions/{id}/image?path=P</code></a></h4>
+<p>a PNG, JPEG, GIF or WebP in the session folder: { media_type, data }, with data base64-encoded, at most 5 MiB before encoding. Only relative local paths without traversal or symbolic links are accepted; harness state outside the session folder is excluded. If a configured harness state folder cannot be checked, no image is returned.</p>
+<h4 id="post-apisessionsid"><a class="header" href="#post-apisessionsid"><code>POST /api/sessions/{id}</code></a></h4>
+<p>rename, archive or unarchive: { title?, archived? }</p>
+<h4 id="post-apiarchive"><a class="header" href="#post-apiarchive"><code>POST /api/archive</code></a></h4>
+<p>many at once: { sessions, archived? } (archived when left out); answers { done, skipped: [{ session, why }] }</p>
+<h4 id="post-apidelete"><a class="header" href="#post-apidelete"><code>POST /api/delete</code></a></h4>
+<p>delete permanently: { sessions }; answers as /api/archive. A session with a run in progress is skipped</p>
+<h3 id="runs-and-checkpoints"><a class="header" href="#runs-and-checkpoints">Runs and checkpoints</a></h3>
+<h4 id="post-apirun"><a class="header" href="#post-apirun"><code>POST /api/run</code></a></h4>
+<p>start a run: { input, images?, session?, effort?, subagents?, model?, context_tokens?, reserve_tokens?, max_steps?, max_cost_micros?, sandbox?, workspace?, chat?, profile?, preset?, rewind? }, answers { session }. sandbox, workspace and chat (no folder) say where a new session works, only when session is left out. input may be a slash command (/usage); rewind: { before?, files? } goes back first, and with it input may be empty (ask again). images (see below) may make input empty too</p>
+<h4 id="post-apisessionsidstop"><a class="header" href="#post-apisessionsidstop"><code>POST /api/sessions/{id}/stop</code></a></h4>
+<p>stop the session's run; its queue stays</p>
+<h4 id="post-apisessionsidrewind"><a class="header" href="#post-apisessionsidrewind"><code>POST /api/sessions/{id}/rewind</code></a></h4>
+<p>agent.rewind, with no run in progress: { before? | to? | undo?, files? }, exactly one of the first three; answers { session, seq, rewind }</p>
+<h4 id="post-apisessionsidretry"><a class="header" href="#post-apisessionsidretry"><code>POST /api/sessions/{id}/retry</code></a></h4>
+<p>ask the last message again, or with before the message at that seq: { before?, files?, model?, effort?, subagents?, max_steps?, max_cost_micros?, context_tokens?, reserve_tokens? }, answers { session }; the message's pictures are sent again with its words</p>
+<h4 id="post-apisessionsidedit"><a class="header" href="#post-apisessionsidedit"><code>POST /api/sessions/{id}/edit</code></a></h4>
+<p>Replace a message: <code>{ before, input?, images?, files?, model?, … }</code>, returns <code>{ session }</code>. Only the replacement attachments are sent. With attachments, blank input reuses the original words; without attachments, input must be nonblank.</p>
+<h4 id="get-apisessionsidcheckpoints"><a class="header" href="#get-apisessionsidcheckpoints"><code>GET /api/sessions/{id}/checkpoints</code></a></h4>
+<p>checkpoints.list; { snapshots: [], missing: true } without a checkpoints plugin</p>
+<h4 id="get-apicheckpoints"><a class="header" href="#get-apicheckpoints"><code>GET /api/checkpoints</code></a></h4>
+<p>checkpoints.status: { enabled, why? }; with missing: true without the plugin</p>
+<h4 id="get-apicommands"><a class="header" href="#get-apicommands"><code>GET /api/commands</code></a></h4>
+<p>agent.commands: { commands: [{ name, description, hint?, provider }] }</p>
+<h3 id="steering-and-queues"><a class="header" href="#steering-and-queues">Steering and queues</a></h3>
+<h4 id="post-apisessionsidsteer"><a class="header" href="#post-apisessionsidsteer"><code>POST /api/sessions/{id}/steer</code></a></h4>
+<p>agent.steer for the run in progress: { text?, now? }; words only, never pictures; now cuts the step under way short, and with it text may be empty to send what waits</p>
+<h4 id="post-apisessionsidqueue"><a class="header" href="#post-apisessionsidqueue"><code>POST /api/sessions/{id}/queue</code></a></h4>
+<p>queue a message behind the run in progress: { input, images?, model?, effort?, subagents?, context_tokens?, reserve_tokens?, max_steps?, max_cost_micros? }, returns { id }; it keeps its pictures until it is sent. Refused (409) when no run is in progress</p>
+<h4 id="post-apisessionsidqueueqiddelete"><a class="header" href="#post-apisessionsidqueueqiddelete"><code>POST /api/sessions/{id}/queue/{qid}/delete</code></a></h4>
+<p>take a queued message back</p>
+<h4 id="post-apisessionsidqueueqidsteer"><a class="header" href="#post-apisessionsidqueueqidsteer"><code>POST /api/sessions/{id}/queue/{qid}/steer</code></a></h4>
+<p>hand a queued message to the run in progress instead; refused (409) for one with pictures, which steering cannot carry</p>
+<h4 id="post-apisessionsidqueueqidsend"><a class="header" href="#post-apisessionsidqueueqidsend"><code>POST /api/sessions/{id}/queue/{qid}/send</code></a></h4>
+<p>start a run with a queued message now, when none is in progress</p>
+<h3 id="questions-and-permissions"><a class="header" href="#questions-and-permissions">Questions and permissions</a></h3>
+<h4 id="post-apiasksid"><a class="header" href="#post-apiasksid"><code>POST /api/asks/{id}</code></a></h4>
+<p>answer a question: { decision, remember?, note? }</p>
+<h4 id="post-apiquestionsid"><a class="header" href="#post-apiquestionsid"><code>POST /api/questions/{id}</code></a></h4>
+<p>answer a question with options: { chosen: [label, …], other? }, at least one of the two (one label unless the question is multiple), or { skip: true } to leave it unanswered; 404 when it is no longer waiting</p>
+<h4 id="get-apipermissionssessionid"><a class="header" href="#get-apipermissionssessionid"><code>GET /api/permissions?session=ID</code></a></h4>
+<p>permissions.policy: the rules of that session's profile, or of the default one</p>
+<h4 id="get-apipermissionsprofiles"><a class="header" href="#get-apipermissionsprofiles"><code>GET /api/permissions/profiles</code></a></h4>
+<p>permissions.profiles</p>
+<h4 id="post-apisessionsidprofile"><a class="header" href="#post-apisessionsidprofile"><code>POST /api/sessions/{id}/profile</code></a></h4>
+<p>permissions.set_profile: { profile }</p>
+<h4 id="post-apipermissionsrevoke"><a class="header" href="#post-apipermissionsrevoke"><code>POST /api/permissions/revoke</code></a></h4>
+<p>permissions.revoke: { session?, tool? }</p>
+<h3 id="sandboxes-and-read-access"><a class="header" href="#sandboxes-and-read-access">Sandboxes and read access</a></h3>
+<h4 id="get-apisandboxes"><a class="header" href="#get-apisandboxes"><code>GET /api/sandboxes</code></a></h4>
+<p>sandbox.list</p>
+<h4 id="post-apisandboxes"><a class="header" href="#post-apisandboxes"><code>POST /api/sandboxes</code></a></h4>
+<p>sandbox.create: { name?, kind, strictness?, isolation?, access?, git?, allow_unaware?, workspace? }</p>
+<h4 id="post-apisandboxesid"><a class="header" href="#post-apisandboxesid"><code>POST /api/sandboxes/{id}</code></a></h4>
+<p>sandbox.update: { strictness?, isolation?, access?, allow_unaware? }</p>
+<h4 id="post-apisandboxesiddelete"><a class="header" href="#post-apisandboxesiddelete"><code>POST /api/sandboxes/{id}/delete</code></a></h4>
+<p>sandbox.delete</p>
+<h4 id="get-apisandboxesiddiff"><a class="header" href="#get-apisandboxesiddiff"><code>GET /api/sandboxes/{id}/diff</code></a></h4>
+<p>sandbox.diff: what it changed since it was made</p>
+<h4 id="post-apisandboxesidapply"><a class="header" href="#post-apisandboxesidapply"><code>POST /api/sandboxes/{id}/apply</code></a></h4>
+<p>sandbox.apply: write its work into the workspace it was made from</p>
+<h4 id="post-apisandboxesidbranch"><a class="header" href="#post-apisandboxesidbranch"><code>POST /api/sandboxes/{id}/branch</code></a></h4>
+<p>sandbox.branch: { message?, replace? }</p>
+<h4 id="post-apisandboxesidcopy_out"><a class="header" href="#post-apisandboxesidcopy_out"><code>POST /api/sandboxes/{id}/copy_out</code></a></h4>
+<p>sandbox.copy_out: { to }</p>
+<h4 id="post-apisandboxesidsave"><a class="header" href="#post-apisandboxesidsave"><code>POST /api/sandboxes/{id}/save</code></a></h4>
+<p><code>{ to, name?, stay? }</code> copies the sandbox and registers the folder as a workspace. Returns <code>{ copied, workspace, moved }</code>; <code>moved</code> lists only successfully rebound sessions and is empty with <code>stay: true</code>. Check <code>workspace</code> even on HTTP 200: registration can fail after copying, returning <code>workspace: null</code>, <code>moved: []</code> and a <code>note</code>.</p>
+<h4 id="get-apiconfinereads"><a class="header" href="#get-apiconfinereads"><code>GET /api/confine/reads</code></a></h4>
+<p>sandbox.needs</p>
+<h4 id="post-apiconfinereads"><a class="header" href="#post-apiconfinereads"><code>POST /api/confine/reads</code></a></h4>
+<p>sandbox.grant: { paths }</p>
+<h4 id="post-apiconfinereadsrevoke"><a class="header" href="#post-apiconfinereadsrevoke"><code>POST /api/confine/reads/revoke</code></a></h4>
+<p>sandbox.revoke: { paths }</p>
+<h3 id="media-folders-and-workspaces"><a class="header" href="#media-folders-and-workspaces">Media, folders and workspaces</a></h3>
+<h4 id="post-apipicture"><a class="header" href="#post-apipicture"><code>POST /api/picture</code></a></h4>
+<p>a picture a tool result carries (images[].path): { path } answers { media_type, data }, data being base64; only pictures in the harness's own folder</p>
+<h4 id="post-apiattachmentsnamen"><a class="header" href="#post-apiattachmentsnamen"><code>POST /api/attachments?name=N</code></a></h4>
+<p>Send file bytes, not JSON. Pictures (PNG, JPEG, GIF, WebP) are identified by signature, up to 5 MiB. Audio (WAV, MP3, M4A, OGG, WebM) is inspected, up to 20 MiB. Errors: empty body (400), too large (413), unrecognized media or failed audio inspection (415), no attachment storage (503). Returns <code>{ path, media_type, bytes, name, width?, height?, duration_ms?, decoded_bytes? }</code>.</p>
+<h4 id="get-apifolderspathp"><a class="header" href="#get-apifolderspathp"><code>GET /api/folders?path=P</code></a></h4>
+<p>the folders in a folder of this machine, by name: { path, resolved, parent, home, resolved_home, folders: [{ name, path }], more }; with no path, where to begin (the drives, or the root). resolved and resolved_home are canonical paths, null when unavailable. The browser uses resolved for workspace trust.</p>
+<h4 id="post-apifolders"><a class="header" href="#post-apifolders"><code>POST /api/folders</code></a></h4>
+<p>{ path, name }: a new, empty folder name in path; answers { name, path }</p>
+<h4 id="get-apiworkspaces"><a class="header" href="#get-apiworkspaces"><code>GET /api/workspaces</code></a></h4>
+<p>workspace.list: { workspaces: [{ id, name, path, exists, git, default?, sessions }], chats, unplaced }</p>
+<h4 id="post-apiworkspaces"><a class="header" href="#post-apiworkspaces"><code>POST /api/workspaces</code></a></h4>
+<p>workspace.add: { path, name? }</p>
+<h4 id="post-apiworkspacesid"><a class="header" href="#post-apiworkspacesid"><code>POST /api/workspaces/{id}</code></a></h4>
+<p>workspace.update: { name }</p>
+<h4 id="post-apiworkspacesiddelete"><a class="header" href="#post-apiworkspacesiddelete"><code>POST /api/workspaces/{id}/delete</code></a></h4>
+<p>workspace.remove: the folder is forgotten, not deleted</p>
+<h4 id="post-apisessionsidworkspace"><a class="header" href="#post-apisessionsidworkspace"><code>POST /api/sessions/{id}/workspace</code></a></h4>
+<p>workspace.bind: { workspace?, chat?, leave_sandbox? }</p>
+<h3 id="presets-and-mcp"><a class="header" href="#presets-and-mcp">Presets and MCP</a></h3>
+<h4 id="get-apipresets"><a class="header" href="#get-apipresets"><code>GET /api/presets</code></a></h4>
+<p>presets.list, each preset with offered (the names of the tools it offers right now), and tools: every tool there is, as { name, provider, about, read_only }</p>
+<h4 id="post-apipresets"><a class="header" href="#post-apipresets"><code>POST /api/presets</code></a></h4>
+<p>presets.set: a preset to keep, { id, name, about?, tools, code?, except?, instructions?, model?, effort? }; code (what programs run by run_code may call) is kept as it was when the body leaves it out</p>
+<h4 id="post-apipresetsiddelete"><a class="header" href="#post-apipresetsiddelete"><code>POST /api/presets/{id}/delete</code></a></h4>
+<p>presets.remove</p>
+<h4 id="post-apipresetsiddefault"><a class="header" href="#post-apipresetsiddefault"><code>POST /api/presets/{id}/default</code></a></h4>
+<p>presets.default: new sessions get this one</p>
+<h4 id="post-apisessionsidpreset"><a class="header" href="#post-apisessionsidpreset"><code>POST /api/sessions/{id}/preset</code></a></h4>
+<p>presets.bind: { preset }</p>
+<h4 id="get-apimcp"><a class="header" href="#get-apimcp"><code>GET /api/mcp</code></a></h4>
+<p>mcp.servers; { servers: [], missing: true } without an MCP plugin</p>
+<h4 id="post-apimcp"><a class="header" href="#post-apimcp"><code>POST /api/mcp</code></a></h4>
+<p>mcp.set: add a server or change one</p>
+<h4 id="post-apimcpiddeleterestart"><a class="header" href="#post-apimcpiddeleterestart"><code>POST /api/mcp/{id}/{delete,restart}</code></a></h4>
+<p>mcp.remove, mcp.restart</p>
+<h3 id="plugins-and-services"><a class="header" href="#plugins-and-services">Plugins and services</a></h3>
+<h4 id="get-apiplugins"><a class="header" href="#get-apiplugins"><code>GET /api/plugins</code></a></h4>
+<p>the kernel's plugins, whether this one may manage them, whether the kernel is in safe mode, and with a manager plugin (updater) how each is built and which is updating; stage and test say whether those manager services are available</p>
+<h4 id="post-apipluginsnamereloadunloadload"><a class="header" href="#post-apipluginsnamereloadunloadload"><code>POST /api/plugins/{name}/{reload,unload,load}</code></a></h4>
+<p>manage one; needs manage = true in the config file</p>
+<h4 id="post-apipluginsnamerollback"><a class="header" href="#post-apipluginsnamerollback"><code>POST /api/plugins/{name}/rollback</code></a></h4>
+<p>go back to an earlier build: { generation? }</p>
+<h4 id="post-apiplugins"><a class="header" href="#post-apiplugins"><code>POST /api/plugins</code></a></h4>
+<p>add a plugin the config file does not name: { plugin: { name, path?, provide?, config?, … }, build? }. With a manager the operation starts asynchronously and returns <code>{ started: true }</code> even when <code>build: false</code> skips the build. Without a manager the response comes directly from the kernel.</p>
+<h4 id="post-apipluginsnameremove"><a class="header" href="#post-apipluginsnameremove"><code>POST /api/plugins/{name}/remove</code></a></h4>
+<p>stop a plugin that was added and forget it</p>
+<h4 id="post-apipluginsnameupdate"><a class="header" href="#post-apipluginsnameupdate"><code>POST /api/plugins/{name}/update</code></a></h4>
+<p>have the manager rebuild it and swap it in; answers { started } at once, and how it went is told by plugins_changed events with the topic plugins.updating and plugins.updated</p>
+<h4 id="post-apipluginsnamestagetest"><a class="header" href="#post-apipluginsnamestagetest"><code>POST /api/plugins/{name}/{stage,test}</code></a></h4>
+<p>build for the next normal launch without swapping the running plugin, or test its source; needs manage = true and the corresponding manager service. Answers { started } and reports the result through plugins.updating and plugins.updated</p>
+<h4 id="get-apipluginsnamestatus"><a class="header" href="#get-apipluginsnamestatus"><code>GET /api/plugins/{name}/status</code></a></h4>
+<p>ask the manager for named status; its matching plugins entry includes running_sha256 and staged_sha256 when available. Unlike the list, this may hash binaries</p>
+<h4 id="post-apipluginsnamefork"><a class="header" href="#post-apipluginsnamefork"><code>POST /api/plugins/{name}/fork</code></a></h4>
+<p>copy a built-in plugin into harness home without loading it; optional { source_sdk: true } explicitly uses the checkout SDK despite a fingerprint mismatch. Returns { name, folder, from, summary }</p>
+<h4 id="get-apipluginsnamedocs"><a class="header" href="#get-apipluginsnamedocs"><code>GET /api/plugins/{name}/docs</code></a></h4>
+<p>{ docs }: that plugin's documentation; "harness" is the harness's own; 404 when there is none</p>
+<h4 id="post-apiservicesservice"><a class="header" href="#post-apiservicesservice"><code>POST /api/services/{service}</code></a></h4>
+<p>call one of the services listed under "Services reached by name" with the body as its parameters (an empty body is {}); answers what the service answers, or { missing: true } when no plugin provides it; any other name is 404</p>
+<h2 id="http-api-notes"><a class="header" href="#http-api-notes">HTTP API notes</a></h2>
+<p>Events are JSON objects with a seq and a type: run_started, run (one event of a run, with its number n within the run), run_finished, queue (a session's queue as it is now: { session, queue: [{ id, input, images?, subagents? }] }, images only on a message that has some), ask, ask_closed, question ({ question: { id, session?, question, header?, options: [{ label, description? }], multiple } }, as GET /api/state lists them in questions), question_closed ({ id }), stale (the page missed some of a run's events: fetch the session again), and sessions_changed, sandboxes_changed, workspaces_changed, permissions_changed, presets_changed, mcp_changed, plugins_changed, models_changed when something the page lists changed. A session's POST /api/sessions/{id} also takes group (the workspace it is filed under; empty for none) and pinned, and GET /api/sessions/{id} tells its preset and its sandbox's isolation. When a run finishes with a result, the first queued message of its session is taken off the queue and started as the next run.</p>
+<p>A run_started event and an active run snapshot say agent_from when its input came from another agent session; a steered run event and a logged user message carry the same field when sent by an agent. It is null or absent for a person's message. HTTP run and steer requests cannot set it.</p>
+<p><code>GET /api/sessions/{id}?recent=N</code> budgets N bytes for retaining whole tool results and injections, newest first. This is not a response size limit. Older long fields are shortened to 400 Unicode characters and marked <code>cut: true</code>. Fetch the originals with <code>GET /api/sessions/{id}/entries</code>.</p>
+<p><code>GET /api/sessions/{id}?preview=N</code> previews at most 12 entries with a 512 KiB read budget. The ending sequence is N when idle or the start of the live run. This excerpt with shortened tool output is not a cursor or a complete session.</p>
+<p>A log the page kept: with &amp;after=SEQ&amp;at=TIME, the seq and time_ms of the last entry it has, only the entries after that one are sent, and the answer says "after": SEQ. When that entry is not in the log as it was, the log is sent whole and after is null.</p>
+<p>Pictures and audio a person sends: each is first kept with POST /api/attachments, and a message names them as images: [{ path, … }], the objects that answered. Only <code>path</code> is read: it must be absolute and resolve inside <code>&lt;state&gt;/attachments</code>. The server rechecks the file's bytes, not its upload history; a request naming any other file is refused whole (400). The session log's user message has them as its images ({ path, media_type, bytes?, width?, height?, duration_ms?, decoded_bytes? }), and run_started (and a run in GET /api/sessions/{id}) says them as images too, beside input: for a retry, those of the message sent again. POST /api/picture gives picture bytes only.</p>
+<p>Going back: run_started (and a run in GET /api/sessions/{id}) also says command (its input is a person's slash command, whose outcome comes as a run event of type command) and rewind ({ before?, files }: it goes back first, told as a run event of type rewound). Every rewind, in a run or not, is also told as rewound: { session, entry, rewind }, entry being the rewind's log seq. GET /api/sessions/{id} has branches (session::branches of the log): superseded: [{ from, to, by }], the entries a rewind (by) set aside, and versions: [{ seq, versions: [{ seq, leaf }] }], the messages sent more than once; rewind { to: leaf } brings a version back.</p>
+<h2 id="services-reached-by-name-post-apiservicesservice"><a class="header" href="#services-reached-by-name-post-apiservicesservice">Services reached by name (POST /api/services/{service})</a></h2>
+<p>Each service belongs to a plugin. Read <code>GET /api/plugins/{name}/docs</code> for details.</p>
+<h3 id="agentefficiency--session-"><a class="header" href="#agentefficiency--session-"><code>agent.efficiency { session }</code></a></h3>
+<p>{ session: F, last_run: F|null }, F = { steps, tool_calls: { tool: n }, failed_calls: { tool: n }, edit_failed_share|null, repeated_calls, chars_returned, chars_cut, chars_spilled, per_step: [{ prompt_tokens, completion_tokens }] }</p>
+<h3 id="sessionfork--session-title-before-"><a class="header" href="#sessionfork--session-title-before-"><code>session.fork { session, title?, before? }</code></a></h3>
+<p>a new session that starts as a copy of that conversation (up to entry before): SessionInfo. Where the session works is not carried; the /fork command carries it, so prefer running that</p>
+<h3 id="plantodo--session-"><a class="header" href="#plantodo--session-"><code>plan.todo { session }</code></a></h3>
+<p>{ items: [{ text, status: pending | in_progress | done }], updated_ms?, workstream? }: the session's task list</p>
+<h3 id="planworkstream--session-"><a class="header" href="#planworkstream--session-"><code>plan.workstream { session }</code></a></h3>
+<p>{ revision, workstream } or null: current journal state including the objective, phased tasks, handoff and constraints</p>
+<p>Optional workstream fields:</p>
+<ul>
+<li><code>receipts</code>, <code>drift</code> (warnings) and <code>activity</code>.</li>
+<li><code>recovery</code> (unconfirmed operations <code>{ seq, tool }</code>), <code>recheck</code> (a check with no confirmed result) and <code>reconciliation</code> (latest agent inspection note).</li>
+<li><code>transfer_folder</code> and <code>origin { session, revision }</code>.</li>
+</ul>
+<p>Read-only; opening the dashboard does not start a run.</p>
+<h3 id="planproposed--session-"><a class="header" href="#planproposed--session-"><code>plan.proposed { session }</code></a></h3>
+<p>{ plan?, outcome?: approved | revise | unanswered, note?, time_ms? }: the last plan put to the person; no outcome while it waits (the question itself comes as any other, with the header "Plan")</p>
+<h3 id="tools-shellbackground--session-"><a class="header" href="#tools-shellbackground--session-"><code>tools-shell.background { session }</code></a></h3>
+<p>{ commands: [{ id, command, cwd, state: running | exited | stopped | timed_out, code?, started_ms, bytes }] }</p>
+<h3 id="tools-shellstop--session-id-"><a class="header" href="#tools-shellstop--session-id-"><code>tools-shell.stop { session, id }</code></a></h3>
+<p>stops one; answers that command's entry</p>
+<h3 id="tools-fsseen--session-"><a class="header" href="#tools-fsseen--session-"><code>tools-fs.seen { session }</code></a></h3>
+<p>{ files: [{ path, lines: [[from, to]], total, changed, time_ms }] }: the files whose text the model has in view</p>
+<h3 id="indexstatus--session-"><a class="header" href="#indexstatus--session-"><code>index.status { session? }</code></a></h3>
+<p>{ files, symbols, building, languages: { id: count } }</p>
+<h3 id="memorystatus--session-"><a class="header" href="#memorystatus--session-"><code>memory.status { session? }</code></a></h3>
+<p>{ settings: { enabled, writes, user_level, suggest, max_notes, max_note_chars, index_chars }, notes: [{ scope: project | user, name, about, chars, updated_ms }], project? }</p>
+<h3 id="memoryconfigure--enabled-writes-user_level-suggest-max_notes-max_note_chars-index_chars-"><a class="header" href="#memoryconfigure--enabled-writes-user_level-suggest-max_notes-max_note_chars-index_chars-"><code>memory.configure { enabled?, writes?, user_level?, suggest?, max_notes?, max_note_chars?, index_chars? }</code></a></h3>
+<p>{ settings }; a value out of range is refused (400)</p>
+<h3 id="memorynote--session-scope-name---memorysave--session-scope-name-about-content---memorydelete--session-scope-name-"><a class="header" href="#memorynote--session-scope-name---memorysave--session-scope-name-about-content---memorydelete--session-scope-name-"><code>memory.note { session?, scope, name } / memory.save { session?, scope, name, about, content } / memory.delete { session?, scope, name }</code></a></h3>
+<p>{ name, about, content } / { saved: true } / { deleted: true }</p>
+<h3 id="skillslist--session-"><a class="header" href="#skillslist--session-"><code>skills.list { session? }</code></a></h3>
+<p>{ skills: [{ name, description, scope: project | user, path }] }</p>
+<h3 id="hookslist"><a class="header" href="#hookslist"><code>hooks.list</code></a></h3>
+<p>{ enabled, hooks: [{ id, name, on: tool.before | tool.after | run.start | run.end, tools?, paths?, run, timeout_s, show?, feedback?, enabled, source: config | user }] }; those from the config file cannot be changed here</p>
+<h3 id="hooksset--hook---hooksremove--id---hookstest--id--hook-session-"><a class="header" href="#hooksset--hook---hooksremove--id---hookstest--id--hook-session-"><code>hooks.set { hook } / hooks.remove { id } / hooks.test { id | hook, session? }</code></a></h3>
+<p>{ hook } / { removed } / { exit, output }: test runs it once with a sample event</p>
+<h3 id="mcpauth_start--id---mcpauth_status--id---mcpauth_forget--id-"><a class="header" href="#mcpauth_start--id---mcpauth_status--id---mcpauth_forget--id-"><code>mcp.auth_start { id } / mcp.auth_status { id } / mcp.auth_forget { id }</code></a></h3>
+<p>{ url, expires_s }: starts a sign-in to that server and gives the address a person would open in a browser to finish it / { state: none | waiting | signed_in | failed, why? } / {}: forgets the sign-in. GET /api/mcp says per server needs_sign_in, signed_in and note (what to do); mcp_changed is told when a sign-in ends</p>
+<h3 id="mcpprompts--id---mcpprompt--server-name-arguments-"><a class="header" href="#mcpprompts--id---mcpprompt--server-name-arguments-"><code>mcp.prompts { id? } / mcp.prompt { server, name, arguments }</code></a></h3>
+<p>{ prompts: [{ server, name, description?, arguments: [{ name, description?, required }] }] } / { text }: a server's prepared request, filled in, to send as a message</p>
+<h3 id="lspstatus"><a class="header" href="#lspstatus"><code>lsp.status</code></a></h3>
+<p>{ enabled, servers: [{ language, command, found, running, folder?, pid?, since_ms? }] }</p>
+<h3 id="lspconfigure--enabled-after_edit-idle_s-servers-"><a class="header" href="#lspconfigure--enabled-after_edit-idle_s-servers-"><code>lsp.configure { enabled?, after_edit?, idle_s?, servers? }</code></a></h3>
+<p>{ settings }: language servers run the project's own code as you, so this is off until turned on</p>
+<h2 type,="" topic,="" about="" id="more-event-types-get-apievents-each"><a class="header" href="#more-event-types-get-apievents-each">More event types (GET /api/events), each</a></h2>
+<p>todo_changed (about: { session, items }), background_changed (about: { session, id, state }), memory_changed, hooks_changed, skills_changed, lsp_changed: read the matching service again.</p>
+<h2 id="what-a-sessions-log-and-events-may-hold-for-showing-them"><a class="header" href="#what-a-sessions-log-and-events-may-hold-for-showing-them">What a session's log and events may hold, for showing them</a></h2>
+<p>read_file and read_files: each line of the result is its number, a tab, then the text; a picture comes in images; the result can instead be one sentence saying the lines are already in view, or a diff of what changed since the last read.</p>
+<p>edit_file: one sentence, then the changed lines numbered the same way. write_file may be refused for a file that was not read (overwrite: true forces it).</p>
+<p>grep: path:line: text, with [name] before the text when the enclosing definition is known. Any tool's result may end with lines the harness added: which files the model had read changed while the call ran, syntax errors after an edit, a user hook's output, where a result too long to show whole was kept.</p>
+<p>shell: arguments cwd, stdin, background; a background start answers with an id, read with shell_output and ended with shell_stop.</p>
+<p>A usage entry with "for" (summary, compaction, rewarm, warm and the like) is a model call that was not a step of the run: count its tokens and cost in totals, but do not take it for the size of the context. A usage event's warm_calls is always 0.</p>
+<p>A run's stop may also be stuck: it kept repeating calls that gave nothing new. A run result may carry structured, the JSON asked for with schema.</p>
+<p>A question to approve a tool call may carry remember_as: what a session-long yes will cover, worded to follow "Always allow"; without it, offer no session-long yes.</p>
+<p>A rewind's restored may carry left, left_count and note: files something else changed since, which were not put back.</p>
+<p>Injections now also come from index (orientation), tools-git (git), tools-fs (dependencies), memory (index), skills (index), toolbox (tools-to-load), tools-code (reference), and context names instruction parts instructions:yours:<code>&lt;file&gt;</code>, instructions:repository:<code>&lt;path&gt;</code>, instructions:<code>&lt;file&gt;</code>, instructions:<code>&lt;folder&gt;</code>/<code>&lt;file&gt;</code> and instructions:left-out.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../crates/sdk/docs.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../crates/kernel/docs.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../crates/sdk/docs.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../crates/kernel/docs.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

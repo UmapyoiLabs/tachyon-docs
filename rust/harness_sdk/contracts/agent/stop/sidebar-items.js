@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["COMMAND","COST","DONE","LENGTH","MAX_STEPS","STUCK"]};

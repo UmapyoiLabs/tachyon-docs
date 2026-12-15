@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["profile","service","topic"],"struct":["Grant","Policy","PolicyOf","ProfileInfo","ProfileSet","Profiles","Revoke","RuleInfo","SetProfile"]};

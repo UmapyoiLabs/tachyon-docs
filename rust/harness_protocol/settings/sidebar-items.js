@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Access","Kind"],"fn":["field","fields","launch_fields"],"struct":["Field","LaunchField"]};

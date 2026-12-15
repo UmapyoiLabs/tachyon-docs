@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["kind","option","role","service","topic"],"struct":["Connection","Connections","Key","Kind","Remove","Role","Roles","Save","SetRole","SpendReset","Spending","Spent","SpentBy","Switch","Test","Tested"]};

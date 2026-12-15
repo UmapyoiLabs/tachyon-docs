@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ALLOW_ALL","ASK","READ_ONLY","SANDBOX","SANDBOX_FULL"]};

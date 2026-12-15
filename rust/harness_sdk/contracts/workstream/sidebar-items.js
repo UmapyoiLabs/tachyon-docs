@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["APPROVAL","ATTEMPT","BACKGROUND_CHECK","BACKGROUND_LAUNCH","CHECK","CHECKING","KIND","MUTATION","SETTLED","STEP"],"enum":["BackgroundEvent","State","Status"],"fn":["file_scope","fingerprint"],"struct":["Activity","BackgroundChecks","BackgroundReceipt","Origin","Pending","Receipt","Task","Workstream"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CONTEXT_ARG","REQUEST","TOOLSET_PREFIX","TOOL_PREFIX"],"fn":["is_verification_selector","shell_notifications","shell_verification","task_verification","tool"],"mod":["context","hook","service"],"struct":["Call","Declared","Listing","Routed","RoutedCall","ToolInfo","ToolResult","Toolset"]};

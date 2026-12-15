@@ -1,0 +1,462 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Agent loop - Tachyon API reference</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="../../favicon-8114d1fc.png">
+        <link rel="stylesheet" href="../../css/variables-8adf115d.css">
+        <link rel="stylesheet" href="../../css/general-e96d0476.css">
+        <link rel="stylesheet" href="../../css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="../../highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="../../tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="../../ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../reference-6e09bd01.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex-79b36629.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc-bf3fc441.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Tachyon API reference</h1>
+
+                    <div class="right-buttons">
+                        <a href="https://github.com/UmapyoiLabs/tachyon-docs" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="the-agent-loop-model-tools-repeat"><a class="header" href="#the-agent-loop-model-tools-repeat">The agent loop: model, tools, repeat</a></h1>
+<h2 id="settings"><a class="header" href="#settings">Settings</a></h2>
+<pre><code class="language-text">max_steps = 200             model calls in one run; the last one may call no tool and is asked where things stand; 0 = no limit
+model_retries = 2           times a failed model call is tried again, if the failure may pass; 0 = never
+max_cost = 0                US dollars a run and its subagents may cost before the user is asked to go on; 0 = no limit;
+                            RunRequest.max_cost_micros overrides it
+model = (provider's)        model asked, unless the run or /model says
+effort = (server's)         reasoning level, unless the run says
+max_tokens = (none)         longest reply, tokens
+temperature = (none)        sampling temperature
+subagents = true            runs may start subagents, unless the run says
+interrupt_on_worker_report = false  expected subagent reports interrupt model generation, not tools, when enabled
+worker_reminder_s = 600     seconds a parent waits for a quiet expected worker before one reminder; 0 disables it.
+                            Tool results and compaction reset the deadline before the reminder. The reminder
+                            never cancels or retries work and does not count as the worker's report.
+                            Delivered only while waiting, not during a model or tool call. Skipped if only one
+                            step remains. Independent of tools-shell.background_reminder_s.
+turn_check = false          before finishing an ordinary top-level answer, run configured turn.end hooks.
+                            Skips locked, recovery, structured and out-of-budget runs. Notices do not block completion.
+turn_correction = false     with turn_check on, allow one feedback-driven correction in this run if budget
+                            and steps permit. Recheck the corrected answer without starting another correction.
+workstream_drift = true     record new workstream drift signals; false retains earlier signals and recovery safeguards
+collect_verification = true record verification receipts with pre/post fingerprints; false conservatively invalidates existing
+                            receipts on possible mutations and does not waive required checks. Existing receipts may still be
+                            fingerprinted to detect external changes. Recognized background checks launched with notify
+                            can count only after a successful completion is logged for the same workstream revision, with
+                            matching before and after fingerprints and no intervening possible mutation. Reattaching to a
+                            job does not collect evidence.
+tool_output_max = 40000     a longer tool result keeps its start and end, characters; 0 = no limit
+search_result_mode = auto   model view of grep: auto samples line pages over 6000 characters; brief aims for
+                            1000 characters; full disables shortening; delta tries only known-line or exact reuse
+                            (apart from parallel budgets). Per-call result_mode wins. Paged requests, counts,
+                            file lists and automatic requests with context or multiline keep their page.
+overlap_results = true      match exact path, line and text in numbered reads or earlier search results against
+                            freshly returned grep and detailed reference lines. Keep locations and new lines.
+                            Ambiguous, changed or unrecognized rows pass through. Not a source freshness cache.
+parallel_result_chars = 24000  soft target per concurrent read group; 0 disables it. Reserve explicit reads,
+                            full requests, errors and other protected results, then divide remaining space
+                            among large repository listings, history and search results (minimum share 384).
+                            Samples contain noncontiguous lines; use the referenced original for details.
+                            The three settings above only shorten successful text with verified scratchpad
+                            publication and keep_cut_results &gt; 0. The live preview still shows the normal page.
+deduplicate_results = true  after running a tool, replace identical successful text of at least 2048 characters
+                            with a verified scratchpad fetch reference in the model history. The live preview
+                            is unchanged. Requires keep_cut_results &gt; 0 and scratchpad publish/fetch. Does not
+                            suppress errors, media, explicit file or symbol reads, scratchpad reads or subagent reports.
+                            Before using an artifact reference the agent checks the published SHA-256 ID and
+                            requests a one-character fetch via normal tool permissions. If either fails the
+                            regular view is used. These internal checks are not model calls or expansion_calls.
+                            Published results last until the owning session is deleted, even if a fetch fails.
+keep_cut_results = 20       a result cut so is first saved whole in the session's scratchpad, if it is offered; the
+                            newest this many are kept per session, older ones deleted; 0 = never save
+repeat_failures = 2         a call failing again with the same error this many times in a row is told so (1 counts as 2);
+                            0 = never
+repeat_results = 3          a call returning the same result this many times is told so (1 counts as 2); 0 = never
+circle_steps = 6            steps in a row whose every call repeated an earlier one with the same result: the model is
+                            told it goes in circles; the second time the run stops ("stuck") with a note; 0 = never
+parallel_tools = true       consecutive read-only calls run together. Results stream in call order and are
+                            journaled in ordered batches, split for large payloads. Writes and checklist updates
+                            remain separate; each group is logged before dispatching the next.
+max_parallel_tools = 8      most calls at once; at least 1
+title = true                after a new session's first run, the model names it (not once a user renamed it)
+keep_warm_wait_s = 2400     while a run waits on tools or subagents, re-read the prompt before the server's cache expires
+                            (at 90% of its life), for this long after a reply; 0 = never
+keep_warm_idle_s = 600      the same after a run ends (not for subagents); 0 = never
+idle_compact = false        after a normal reply, try one early summary instead of preparing a background checkpoint
+                            and refreshing the idle prompt. Enabled in the bundled config; existing configs are unchanged.
+idle_compact_s = 3600       seconds without another run before that check (1 hour by default, minimum 1 second). If the model reports a cache
+                            lifetime, check at 90% of it or at the idle deadline, whichever comes first. A new run or
+                            rewind cancels the check. Summaries can cost tokens now to reduce the next prompt.
+handover_ms = 20000         a subagent's answer not handed over this long after its run ended is handed over by the agent; 0 = never
+answer_hold_ms = 30000      a subagent's answer waits up to this long for the subagents still at work, so the model reads
+                            them in one step; the user's words never wait; 0 = no waiting
+</code></pre>
+<h2 id="commands"><a class="header" href="#commands">Commands</a></h2>
+<pre><code class="language-text">/compact [what to keep]                    summarize the whole conversation now
+/usage                                     tokens and cost of the session and its last run, window use, and how the
+                                           work went (the agent.efficiency figures, in data.efficiency)
+/context [window &lt;tokens|full|default&gt;] [compact &lt;share|off|default&gt;] [keep &lt;share|default&gt;]
+         [reserve &lt;tokens|default&gt;] [idle &lt;on|off|default&gt;] | reset
+                                           what fills the window; or change those settings for this session
+                                           idle controls automatic compaction between runs; default uses the agent setting
+                                           (window from 1024 tokens, compact from 10%, keep below compact,
+                                           reserve from 256 tokens and at most half the window)
+/clear                                     start the conversation over; the log keeps the old one
+/rewind [n] [--files]                      back to before your last (or nth last) message; --files restores files
+/redo [--files]                            undo the last rewind
+/retry [--files]                           ask for the last answer again
+/plan [task]                               investigate a task read-only and propose a plan for approval; without a task,
+                                           use the latest nonempty human request or inline /plan task on the active branch,
+                                           not a command-generated message. A short reply like "yes" may not be the intended
+                                           task; supply it explicitly after /plan in that case.
+/model [name | default]                    show or choose the session's model; an unknown name changes nothing and lists the
+                                           3 closest; a bare name is looked for at the default model's connection
+/fork [title]                              a new session that starts as a copy of this conversation (session.fork), in the
+                                           same place to work, with the same preset and permission profile where those
+                                           plugins run; says what was carried; data is the new SessionInfo
+/work                                      current phased work and checks (plan plugin; see tachyon docs plan)
+/work run &lt;revision&gt;                       continue the task list from its current task, under normal permission and budget limits.
+                                           Ordinary top-level runs prompt the model to continue ready tasks, including independent tasks
+                                           when another is blocked. One reminder is allowed without new tool work or a task update.
+                                           Human steering takes priority. The agent inspects unknown tool effects and records its
+                                           findings with todo before continuing; interrupted checks need fresh verification.
+/work resume                               restore tracking and continue ready work. Opening a session starts no run.
+/work handoff &lt;revision&gt;                   pause and share a copy for import into another session in this folder
+/work import &lt;session&gt; &lt;revision&gt;          import the shared copy, paused and without approvals or receipts
+/roadmap                                   passive project plans, never started automatically (plan plugin)
+/help                                      list commands
+//text                                     sends "/text" to the model
+Another plugin adds a command with a service command.&lt;name&gt;.
+</code></pre>
+<h2 id="services"><a class="header" href="#services">Services</a></h2>
+<pre><code class="language-text">agent.run      one run, owned by the caller; streams events, returns the result
+agent.start    the same run, owned by the agent; told as agent.run.begun / .event / .ended
+agent.runs     runs in progress with what they said; agent.stop ends one
+agent.steer    { session, text, from?, now? } words for a run in progress; from: sending agent session,
+               omitted for human steering. A report also clears a pending wait for the sending agent.
+               Expected reports carry worker_report { session, queued_ms } in the session log. queued_ms
+               is the Unix time in milliseconds when the agent queued the report, not when it was logged.
+Agent inputs carry agent_from on start, active runs, steering events and message entries. These are
+incoming messages for the provider, not human approvals or slash commands.
+agent.activity -&gt; { session: model | null } for runs in progress; { parent } -&gt; its children's runs
+agent.delegation { session } -&gt; { active, enabled }: whether a run is in progress and may start subagents
+agent.commands -&gt; { commands: [{ name, description, hint, provider }] }: the built-in ones and every command.&lt;name&gt;
+agent.context  BreakdownRequest -&gt; Breakdown: context.breakdown with the session's chosen model and offered tools
+agent.expect   words still due from a subagent; the run waits for them. A new wait for that worker is
+               refused while its report is still queued, regardless of the interruption setting.
+agent.watch_shell  tools-shell only: subscribe the requesting run via { session, id, started_ms, owner }. The run waits for
+                   watched jobs before it would otherwise finish, subject to its normal limits. The watch ends with
+                   that run without stopping the command. A later run in the same session can explicitly
+                   subscribe again using shell_output with the original id and notify: true.
+agent.rewind   go back in a session with no run: { before | to | undo, files? }
+agent.unlock   { session } -&gt; { unlocked, preserve_preset? }: the read-only run in progress may change files from its
+               next step (a note says so); false with no run, a run that was not read-only, or a /plan run that was
+               already read-only. /plan returns preserve_preset true.
+agent.efficiency { session } -&gt; { session: Figures, last_run: Figures | null }, from the session's log; the last run
+               starts at its first step. Figures: { steps, tool_calls: { tool: n }, failed_calls: { tool: n },
+               edit_failed_share: failed share of edit_file calls | null, repeated_calls: calls that repeated an
+               earlier call with the same result, chars_returned: characters retained in logged tool results,
+               chars_cut: characters cut out of them, chars_spilled: of those, characters kept in the scratchpad,
+               deduplicated_results: results replaced by a reference, chars_avoided: net characters avoided by those
+               replacements, tool_results: { tool: { chars_retained, chars_cut, deduplicated_results, chars_avoided } },
+               per_step: [{ prompt_tokens, completion_tokens }] }. When present, reductions groups net characters
+               avoided by the agent by kind (identical and overlap are also in deduplicated_results; search and
+               parallel are samples). expansion_calls counts successful scratchpad fetches including manual ones,
+               task_output and git_diff_output pages, not unique originals. agent_artifacts.expansion_rate is the
+               share of distinct agent-referenced scratchpad artifacts subsequently fetched at least once within
+               this reporting interval. It excludes short-lived task and diff captures. input_comparison sums fitted estimates
+               and provider-reported input tokens only over paired steps, not failed estimates or fallbacks. The
+               fit estimate precedes agent reminders and provider transforms. Character counts are not tokens or API
+               costs; retained characters include reference text and may not all appear in later prompts. The text
+               summary lists up to five tools by retained characters, largest first. Both /usage and agent.efficiency
+               exclude the parent's original calls and tool results copied into a subagent fork.
+</code></pre>
+<h2 id="events-streamed-by-a-run"><a class="header" href="#events-streamed-by-a-run">Events (streamed by a run)</a></h2>
+<pre><code class="language-text">session, step, text, reasoning, tool_call, tool_result, note, usage, steered, interrupted,
+waiting, compacted, injection, rewound, command
+usage                  per-step reasoning_tokens is omitted when the provider does not report it.
+interrupted { seq? }   a send-now cut the model call short, or a failed call is tried again: drop its draft;
+                       seq is the logged partial message (none for a failed call)
+</code></pre>
+<h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
+<p>Steering: words sent during a run wait for the step under way, then reach the model as the user's message.
+Words that arrive as the model answers earn one more step; those too late for the last step go to the next run.</p>
+<p>Send now (steer with now): a model call in flight is abandoned; what it said so far is logged as a partial reply.
+Tool calls in flight are cancelled and get the result "Interrupted: the user sent a message. The tool may have done
+part of its work."; calls not yet started get "Not run: the user sent a message first."
+A cut-short call does not count toward max_steps. With empty text, send now sends the words already waiting.</p>
+<p>With interrupt_on_worker_report enabled, a report from a subagent the run is waiting for can cut the model call short.
+Reports during tools are delivered before the next model call; tools are not cancelled by a report.
+The answer_hold_ms batching rule still applies when a run is waiting for subagents after an answer.
+Human steering is not held for those reports.</p>
+<p>A watched shell job's completion can cut model generation short independently of interrupt_on_worker_report.
+It does not cancel tools. A quiet reminder, if sent by tools-shell, does not interrupt and leaves the job pending.
+Both notices come from the harness, not from the user; read output with shell_output using the original job ID.</p>
+<p>At max_steps the last model call is told it is the last, offered no tool (tool_choice "none") and asked to say what is done
+and what is left; a note says the limit was reached, any tool it calls anyway gets "Not run", and the run stops with "max_steps".</p>
+<p>At max_cost the user is asked (approval.question): keep going allows as much again, an amount typed allows that much;
+stop, no answer or nobody to ask ends the run ("cost").</p>
+<p>A reply cut off at the output limit (finish reason length) with no tool call is kept and the model is asked to continue it,
+up to 3 times in a row; then the run stops with "length". The result's text joins the parts.
+A tool call cut off that way is not run: it is answered with an error asking for a smaller call; the reply's other calls run.</p>
+<p>During a brief session plugin restart, journal appends wait and retry only if the kernel reports no route
+(up to 3.1 s of backoff). If the provider disappears after dispatch, the agent checks the receipt at the
+current journal tip instead of repeating the write. A matching receipt lets the run continue. If the
+write is unconfirmed the run stops: inspect the journal and any /work recovery items before retrying.
+This recovery does not reissue tools or model requests or recreate missing events.</p>
+<p>A model call that fails is tried again after 2 s, then 8 s (each wait four times the last, at most 60 s), up to
+model_retries times, when the provider marks the error
+retryable (data.retryable), or else for a timeout or a provider gone; never for bad requests, sign-in, cancellation or a
+spend limit. The draft is dropped and a note says why the call failed and which attempt comes next. Stopping the run ends the wait.</p>
+<p>Model calls outside steps are logged as usage entries with "for": "warm" (keep-warm), "interrupted" (cut by send now
+or an interrupting report) or "failed" (a call tried again); the last two are estimated from what was written
+("estimated": true).
+/usage counts them, and the context plugin's ("summary", "compaction", "rewarm"), in the totals but not in the window figure.
+The spend limit counts them too, including labelled entries other plugins log to the session during the run;
+keeping warm stops once the limit is reached.</p>
+<p>A tool result is cut before it is logged, so the model always sees the same text. When the session is offered the
+scratchpad tool (asked once a run), the whole result is first written there as out-<code>&lt;step&gt;</code>-<code>&lt;n&gt;</code> (in a folder named after
+the session for a subagent) and the cut says so and where to read from; if that fails, it is cut as before.
+A scratchpad result is never saved again. The logged result notes "cut", "kept_as" and "repeated".</p>
+<p>Room left: once in a run, when a step passes 50, 75 or 90% of max_steps, the context 60 or 80% of the point where it
+is summarised, or spend 50 or 80% of the limit, one line ends that request (not logged), with each figure that has a limit:
+"[harness: step 150 of 200; context 62% of the room before it is summarised; $3.10 of $5.00 spent]". The last step is
+told in its own words instead.</p>
+<p>Structured answers: with RunRequest.schema (a JSON Schema for an object) the tool respond is offered last, with the
+schema as its parameters; the first request ends with words asking for it. Arguments that parse and have the
+required properties in the declared top-level types (and no others with additionalProperties false) end the run:
+RunResult.structured is the value and text its JSON. Others are answered with what is wrong; after 3 such answers the
+next one ends the run without a value. A reply in words gets one reminder. On the last step respond is the one tool
+that runs and is asked for with tool_choice.</p>
+<p>A model that still fails after its retries, with a failure that may pass, gives way once a run to the models role
+"fallback" (models.roles), when set and different; a note names both. Without it the run fails as before.
+Each step's message is logged as it comes. If the log cannot be written, the run fails with an error saying what the log lacks.
+A stopped run logs what the model had said and the note "The run was cancelled."</p>
+<p>A read-only run (RunRequest.read_only) is offered only read-only tools and no subagents; a call to any other tool is
+answered "This run may use only its offered read-only tools." until agent.unlock. /plan uses this restriction until
+approval, keeps the original preset, and does not unlock a run that was already read-only. It requires propose_plan
+within that preset. The restriction relies on tools' read-only declarations; it is not an OS sandbox.</p>
+<p>Tool arguments that are not JSON are answered with an error asking for a JSON object; a tools.call that fails is
+answered "The tool could not be run: ...".</p>
+<p>A subagent's run that ended without its words reaching the run waiting for them (handover_ms) is passed on to that run
+as words from the subagent's session, with its last message, its error, or that it was stopped.</p>
+<p>Rewinding is refused while the session has a run; stop it first.
+Files are kept before and after each run when checkpoints are on, so a rewind can restore them.</p>
+<p>Requires: <code>session.*</code>, <code>context.build</code> and <code>llm.chat</code>; without <code>tools.*</code> the model just talks.
+Uses when present: models.roles, llm.capabilities, session.fork, checkpoints.snapshot / restore, approval.question,
+context.compact / checkpoint / breakdown, <code>sandbox.*</code>, <code>workspace.bind</code>, <code>presets.*</code>, <code>permissions.*</code>.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../plugins/echo/docs.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="../../plugins/subagents/docs.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../plugins/echo/docs.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="../../plugins/subagents/docs.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr-ef4e11c1.min.js"></script>
+        <script src="../../mark-09e88c2c.min.js"></script>
+        <script src="../../searcher-09f2665d.js"></script>
+
+        <script src="../../clipboard-1626706a.min.js"></script>
+        <script src="../../highlight-abc7f01d.js"></script>
+        <script src="../../book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Decision","Remember"],"mod":["service"],"struct":["Answer","Ask","Choice","Question","Reply"]};

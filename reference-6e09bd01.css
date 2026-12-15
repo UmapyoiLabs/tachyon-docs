@@ -1,0 +1,9 @@
+/* Keep aligned signatures readable without horizontal scrolling on narrow screens. */
+.content pre > code.language-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.content h3 code, .content h4 code {
+    overflow-wrap: anywhere;
+}

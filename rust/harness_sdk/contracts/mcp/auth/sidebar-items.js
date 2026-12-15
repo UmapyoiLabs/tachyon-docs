@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FAILED","NONE","SIGNED_IN","WAITING"]};

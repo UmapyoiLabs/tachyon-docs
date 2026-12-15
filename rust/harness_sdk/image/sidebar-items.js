@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_BYTES","STATE_DIR"],"fn":["decode","dimensions","encode","extension","load","load_within","media_type","state_dir"]};

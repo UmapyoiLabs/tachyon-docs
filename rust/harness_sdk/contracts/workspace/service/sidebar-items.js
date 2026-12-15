@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["ADD","BIND","LIST","REMOVE","UPDATE"]};

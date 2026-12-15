@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["EFFORT_OFF","EFFORT_ON"],"enum":["ChatDelta","ReasoningControl","Role"],"mod":["service"],"struct":["Capabilities","CapabilitiesRequest","ChatRequest","ChatResponse","ContextPricing","ContextRates","Image","Message","ModelInfo","Models","Reasoning","Tool","ToolCall","Usage"]};

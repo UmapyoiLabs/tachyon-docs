@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["PREFIX"],"fn":["parse","provide","unescape"],"struct":["Call","CommandInfo","Commands","Described","Outcome","Ran"]};

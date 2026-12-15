@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FINGERPRINT","LIST","RESTORE","SNAPSHOT","STATUS"]};

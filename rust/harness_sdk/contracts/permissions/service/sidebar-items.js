@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["POLICY","PROFILES","REVOKE","SET_PROFILE","TASK_MAP"]};

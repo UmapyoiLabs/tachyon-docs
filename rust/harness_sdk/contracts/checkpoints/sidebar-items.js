@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["LISTED"],"mod":["kind","service"],"struct":["Fingerprint","FingerprintRequest","RestoreRequest","Restored","Snapshot","SnapshotRequest","Snapshots","Status","Taken"]};

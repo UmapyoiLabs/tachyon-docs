@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CODE_ASKS","CODE_PLUGIN","PLUGIN_PREFIX","READ_ONLY","SOURCE"],"fn":["covers"],"mod":["preset","service","topic"],"struct":["Bind","Preset","Presets","Remove","Resolve","Resolved"]};

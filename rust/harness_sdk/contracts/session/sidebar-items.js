@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["branches","current","parent","path_to","read_after","read_span","read_whole"],"mod":["kind","reason","service","topic"],"struct":["Append","Appended","Branches","Create","CreateChild","Delete","DeleteChild","Entries","Entry","Fork","NewEntry","Read","RestartWait","Rewind","SessionInfo","Sessions","Superseded","Update","Version","Versions"]};

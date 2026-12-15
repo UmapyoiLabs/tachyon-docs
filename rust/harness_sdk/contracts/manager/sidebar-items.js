@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["service","topic"],"struct":["Add","Asked","BuildInfo","Fork","ForkSource","Forked","History","HomeEntry","Managed","Named","PluginInfo","Remove","Rollback","Scaffold","Scaffolded","SourceOf","Status","Update","Updated"]};

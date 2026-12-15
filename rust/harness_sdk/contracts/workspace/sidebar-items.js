@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DEFAULT","REGISTRY","START_PROJECT"],"enum":["Unplaced"],"fn":["real","registered","state_dir","trusted"],"mod":["service","topic"],"struct":["Add","Bind","Placed","Registry","Remove","Update","Workspace","WorkspaceInfo","Workspaces"]};

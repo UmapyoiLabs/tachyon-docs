@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["MAX_FRAME"],"enum":["Endpoint"],"fn":["connect","write_message"],"struct":["FrameReader","Listener"],"type":["BoxRead","BoxWrite","Frame"]};

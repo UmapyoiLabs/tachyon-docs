@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DOCS_ENV","HOOK_FAILED"],"enum":["HookReply"],"mod":["method","topic"],"struct":["AddPlugin","BuildInfo","Cancel","Docs","Emit","Event","Hello","HookCall","HookDecl","HookResult","IdlePolicy","IdleSwap","PluginInfo","PluginRef","Ready","Reload","Rollback","Scopes","ServiceInfo","StreamChunk","Welcome"]};

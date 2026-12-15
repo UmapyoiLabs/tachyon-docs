@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CAPTURE_BYTES"],"fn":["add_session","can_page","page_tool","with_access"],"struct":["Captures"]};
